@@ -106,10 +106,12 @@ interface Vlan1
 interface Vlan10
  mac-address 0004.9aab.8101
  ip address 192.168.10.1 255.255.255.0
+ ip helper-address 192.168.30.20
 !
 interface Vlan20
  mac-address 0004.9aab.8102
  ip address 192.168.20.1 255.255.255.0
+ ip helper-address 192.168.30.20
 !
 interface Vlan30
  mac-address 0004.9aab.8103
