@@ -13,6 +13,8 @@ no profinet
 !
 !
 !
+ip routing
+!
 !
 !
 !
@@ -90,12 +92,34 @@ interface FastEthernet0/24
  switchport mode trunk
 !
 interface GigabitEthernet0/1
+ no switchport
+ ip address 10.0.0.1 255.255.255.252
+ duplex auto
+ speed auto
 !
 interface GigabitEthernet0/2
 !
 interface Vlan1
  no ip address
  shutdown
+!
+interface Vlan10
+ mac-address 0004.9aab.8101
+ ip address 192.168.10.1 255.255.255.0
+!
+interface Vlan20
+ mac-address 0004.9aab.8102
+ ip address 192.168.20.1 255.255.255.0
+!
+interface Vlan30
+ mac-address 0004.9aab.8103
+ ip address 192.168.30.1 255.255.255.0
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.0.0.0 0.0.0.3 area 0
+ network 192.168.10.0 0.0.0.255 area 0
+ network 192.168.20.0 0.0.0.255 area 0
 !
 ip classless
 !
